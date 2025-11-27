@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gérer les inscriptions{% endblock %}
+
+{% block body %}
+<h1>Gérer les inscriptions aux formations</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Étudiant</th>
+            <th>Formation</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for inscription in inscriptions %}
+        <tr>
+            <td>{{ inscription.utilisateur.prenom }} {{ inscription.utilisateur.nom }}</td>
+            <td>{{ inscription.formationPublique.titre }}</td>
+            <td>{{ inscription.dateInscription|date('d/m/Y') }}</td>
+            <td><span class="badge bg-{{ inscription.statut == 'acceptee' ? 'success' : (inscription.statut == 'refusee' ? 'danger' : 'warning') }}">{{ inscription.statut }}</span></td>
+            <td>
+                <form method="post" class="d-inline">
+                    <input type="hidden" name="id" value="{{ inscription.id }}">
+                    <input type="hidden" name="statut" value="acceptee">
+                    <button type="submit" class="btn btn-success btn-sm">Accepter</button>
+                </form>
+                <form method="post" class="d-inline">
+                    <input type="hidden" name="id" value="{{ inscription.id }}">
+                    <input type="hidden" name="statut" value="refusee">
+                    <button type="submit" class="btn btn-danger btn-sm">Refuser</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

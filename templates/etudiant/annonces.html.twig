@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Annonces{% endblock %}
+
+{% block body %}
+<h1>Annonces</h1>
+{% for annonce in annonces %}
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>{{ annonce.titre }}</h5>
+        <small>{{ annonce.datePublication|date('d/m/Y H:i') }}</small>
+    </div>
+    <div class="card-body">
+        <p>{{ annonce.contenu }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
+

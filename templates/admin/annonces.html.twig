@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Annonces globales{% endblock %}
+
+{% block body %}
+<h1>Annonces globales</h1>
+<div class="card mb-4">
+    <div class="card-header">
+        <h3>Publier une annonce globale</h3>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="titre" class="form-label">Titre</label>
+                <input type="text" name="titre" id="titre" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="contenu" class="form-label">Contenu</label>
+                <textarea name="contenu" id="contenu" class="form-control" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Publier</button>
+        </form>
+    </div>
+</div>
+<h3>Annonces publiées</h3>
+{% for annonce in annonces %}
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>{{ annonce.titre }}</h5>
+        <small>{{ annonce.datePublication|date('d/m/Y H:i') }}</small>
+    </div>
+    <div class="card-body">
+        <p>{{ annonce.contenu }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
+

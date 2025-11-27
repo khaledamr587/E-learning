@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes paiements{% endblock %}
+
+{% block body %}
+<h1>Mes paiements</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Montant</th>
+            <th>Méthode</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for paiement in paiements %}
+        <tr>
+            <td>{{ paiement.datePaiement|date('d/m/Y') }}</td>
+            <td>{{ paiement.montant }}€</td>
+            <td>{{ paiement.methode }}</td>
+            <td><span class="badge bg-{{ paiement.statut == 'valide' ? 'success' : 'warning' }}">{{ paiement.statut }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

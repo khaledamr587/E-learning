@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Administrateur{% endblock %}
+
+{% block body %}
+<h1>Dashboard Administrateur</h1>
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-people"></i> Étudiants</h5>
+                <h3>{{ stats.etudiants }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-person-badge"></i> Professeurs</h5>
+                <h3>{{ stats.professeurs }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-book"></i> Matières</h5>
+                <h3>{{ stats.matieres }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-mortarboard"></i> Formations</h5>
+                <h3>{{ stats.formations }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mt-4">
+    <a href="{{ path('admin_matieres') }}" class="btn btn-primary">Gérer les matières</a>
+    <a href="{{ path('admin_etudiants') }}" class="btn btn-primary">Gérer les étudiants</a>
+    <a href="{{ path('admin_professeurs') }}" class="btn btn-primary">Gérer les professeurs</a>
+    <a href="{{ path('admin_affecter') }}" class="btn btn-primary">Affecter professeur</a>
+    <a href="{{ path('admin_formations') }}" class="btn btn-primary">Gérer les formations</a>
+    <a href="{{ path('admin_inscriptions') }}" class="btn btn-primary">Inscriptions</a>
+    <a href="{{ path('admin_annonces') }}" class="btn btn-primary">Annonces globales</a>
+</div>
+{% endblock %}
+

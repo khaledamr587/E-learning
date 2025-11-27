@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une séance en ligne{% endblock %}
+
+{% block body %}
+<h1>Créer une séance en ligne</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="matiere_id" class="form-label">Matière</label>
+                <select name="matiere_id" id="matiere_id" class="form-select" required>
+                    {% for matiere in matieres %}
+                    <option value="{{ matiere.id }}">{{ matiere.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="lien" class="form-label">Lien de la séance</label>
+                <input type="url" name="lien" id="lien" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="date_heure" class="form-label">Date et heure</label>
+                <input type="datetime-local" name="date_heure" id="date_heure" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="duree" class="form-label">Durée (minutes)</label>
+                <input type="number" name="duree" id="duree" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Créer</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

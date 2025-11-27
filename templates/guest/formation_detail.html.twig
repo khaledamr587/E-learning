@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ formation.titre }}{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ formation.titre }}</h1>
+        {% if formation.image %}
+            <img src="{{ formation.image }}" class="img-fluid mb-3" alt="{{ formation.titre }}">
+        {% endif %}
+        <p>{{ formation.description }}</p>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="text-primary">{{ formation.prix }}€</h3>
+                {% if app.user %}
+                    <a href="{{ path('guest_inscrire', {id: formation.id}) }}" class="btn btn-primary w-100 mb-2">S'inscrire</a>
+                    <a href="{{ path('guest_payer', {id: formation.id}) }}" class="btn btn-success w-100">Payer maintenant</a>
+                {% else %}
+                    <a href="{{ path('login') }}" class="btn btn-primary w-100">Se connecter pour s'inscrire</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

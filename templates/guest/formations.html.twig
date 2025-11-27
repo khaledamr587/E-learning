@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formations publiques{% endblock %}
+
+{% block body %}
+<h1>Formations publiques</h1>
+<div class="row">
+    {% for formation in formations %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {% if formation.image %}
+                <img src="{{ formation.image }}" class="card-img-top" alt="{{ formation.titre }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ formation.titre }}</h5>
+                <p class="card-text">{{ formation.description|slice(0, 100) }}...</p>
+                <p class="text-primary fw-bold">{{ formation.prix }}€</p>
+                <a href="{{ path('guest_formation_detail', {id: formation.id}) }}" class="btn btn-primary">Voir détails</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Affecter un professeur{% endblock %}
+
+{% block body %}
+<h1>Affecter un professeur à une matière</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="professeur_id" class="form-label">Professeur</label>
+                <select name="professeur_id" id="professeur_id" class="form-select" required>
+                    {% for professeur in professeurs %}
+                    <option value="{{ professeur.id }}">{{ professeur.prenom }} {{ professeur.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="matiere_id" class="form-label">Matière</label>
+                <select name="matiere_id" id="matiere_id" class="form-select" required>
+                    {% for matiere in matieres %}
+                    <option value="{{ matiere.id }}">{{ matiere.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Affecter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

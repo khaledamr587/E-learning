@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Étudiants - {{ matiere.nom }}{% endblock %}
+
+{% block body %}
+<h1>Étudiants - {{ matiere.nom }}</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for etudiant in etudiants %}
+        <tr>
+            <td>{{ etudiant.nom }}</td>
+            <td>{{ etudiant.prenom }}</td>
+            <td>{{ etudiant.email }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

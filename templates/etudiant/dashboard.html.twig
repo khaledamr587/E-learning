@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Étudiant{% endblock %}
+
+{% block body %}
+<h1>Dashboard Étudiant</h1>
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-book"></i> Matières</h5>
+                <h3>{{ user.matieresSuivies|length }}</h3>
+                <a href="{{ path('etudiant_matieres') }}" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-calendar-x"></i> Absences</h5>
+                <h3>{{ user.absences|length }}</h3>
+                <a href="{{ path('etudiant_absences') }}" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-megaphone"></i> Annonces</h5>
+                <a href="{{ path('etudiant_annonces') }}" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5><i class="bi bi-envelope"></i> Messages</h5>
+                <a href="{{ path('etudiant_messages') }}" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mt-4">
+    <a href="{{ path('etudiant_profil') }}" class="btn btn-secondary">Mon profil</a>
+    <a href="{{ path('etudiant_paiements') }}" class="btn btn-secondary">Mes paiements</a>
+</div>
+{% endblock %}
+

@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement - {{ formation.titre }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3>Paiement</h3>
+            </div>
+            <div class="card-body">
+                <h5>{{ formation.titre }}</h5>
+                <p class="text-primary fw-bold fs-4">{{ formation.prix }}€</p>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="methode" class="form-label">Méthode de paiement</label>
+                        <select name="methode" id="methode" class="form-select" required>
+                            <option value="carte">Carte bancaire</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="virement">Virement bancaire</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Payer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

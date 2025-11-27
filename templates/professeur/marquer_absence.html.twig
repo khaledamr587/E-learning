@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Marquer une absence{% endblock %}
+
+{% block body %}
+<h1>Marquer une absence</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="etudiant_id" class="form-label">Étudiant</label>
+                <select name="etudiant_id" id="etudiant_id" class="form-select" required>
+                    {% for etudiant in etudiants %}
+                    <option value="{{ etudiant.id }}">{{ etudiant.prenom }} {{ etudiant.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" name="date" id="date" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="motif" class="form-label">Motif</label>
+                <input type="text" name="motif" id="motif" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Marquer</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

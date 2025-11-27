@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un cours{% endblock %}
+
+{% block body %}
+<h1>Ajouter un cours</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="matiere_id" class="form-label">Matière</label>
+                <select name="matiere_id" id="matiere_id" class="form-select" required>
+                    {% for matiere in matieres %}
+                    <option value="{{ matiere.id }}">{{ matiere.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="titre" class="form-label">Titre</label>
+                <input type="text" name="titre" id="titre" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="description" id="description" class="form-control" rows="5"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="fichier" class="form-label">Fichier (URL)</label>
+                <input type="text" name="fichier" id="fichier" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

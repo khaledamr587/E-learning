@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gérer les matières{% endblock %}
+
+{% block body %}
+<h1>Gérer les matières</h1>
+<div class="card mb-4">
+    <div class="card-header">
+        <h3>Ajouter une matière</h3>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <input type="hidden" name="action" value="ajouter">
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" name="nom" id="nom" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="description" id="description" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Ajouter</button>
+        </form>
+    </div>
+</div>
+<h3>Liste des matières</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for matiere in matieres %}
+        <tr>
+            <td>{{ matiere.nom }}</td>
+            <td>{{ matiere.description|slice(0, 100) }}...</td>
+            <td>
+                <form method="post" onsubmit="return confirm('Supprimer cette matière ?');">
+                    <input type="hidden" name="action" value="supprimer">
+                    <input type="hidden" name="id" value="{{ matiere.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+<h1>Mon profil</h1>
+<div class="card">
+    <div class="card-body">
+        <p><strong>Nom:</strong> {{ user.nom }}</p>
+        <p><strong>Prénom:</strong> {{ user.prenom }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Rôle:</strong> {{ user.role.value }}</p>
+    </div>
+</div>
+{% endblock %}
+
