@@ -24,8 +24,9 @@
                 <textarea name="description" id="description" class="form-control" rows="5"></textarea>
             </div>
             <div class="mb-3">
-                <label for="fichier" class="form-label">Fichier (URL)</label>
-                <input type="text" name="fichier" id="fichier" class="form-control">
+                <label for="fichier" class="form-label">Fichier (URL ou chemin)</label>
+                <input type="text" name="fichier" id="fichier" class="form-control" placeholder="https://example.com/document.pdf ou /uploads/cours/document.pdf">
+                <small class="form-text text-muted">Vous pouvez ajouter des PDF, vidéos, ou autres ressources. Utilisez une URL complète ou un chemin relatif vers le fichier uploadé.</small>
             </div>
             <button type="submit" class="btn btn-primary">Ajouter</button>
         </form>

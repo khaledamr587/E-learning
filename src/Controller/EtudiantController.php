@@ -85,5 +85,64 @@ class EtudiantController extends AbstractController
         $messages = $user->getMessagesEnvoyes();
         return $this->render('etudiant/messages.html.twig', ['messages' => $messages]);
     }
+
+    #[Route('/etudiant/matiere/{id}/cours', name: 'etudiant_matiere_cours')]
+    public function matiereCours($id, EntityManagerInterface $em): Response
+    {
+        $user = $this->getUser();
+        $matiere = $em->getRepository(\App\Entity\Matiere::class)->find($id);
+        
+        // Vérifier que l'étudiant suit cette matière
+        if (!$user->getMatieresSuivies()->contains($matiere)) {
+            $this->addFlash('error', 'Vous ne suivez pas cette matière.');
+            return $this->redirectToRoute('etudiant_matieres');
+        }
+
+        $cours = $matiere->getCours();
+        return $this->render('etudiant/matiere_cours.html.twig', [
+            'matiere' => $matiere,
+            'cours' => $cours
+        ]);
+    }
+
+    #[Route('/etudiant/seances', name: 'etudiant_seances')]
+    public function seances(EntityManagerInterface $em): Response
+    {
+        $user = $this->getUser();
+        $matieres = $user->getMatieresSuivies();
+        
+        $seances = [];
+        foreach ($matieres as $matiere) {
+            foreach ($matiere->getSeancesEnLigne() as $seance) {
+                $seances[] = $seance;
+            }
+        }
+        
+        // Trier par date
+        usort($seances, function($a, $b) {
+            return $a->getDateHeure() <=> $b->getDateHeure();
+        });
+
+        return $this->render('etudiant/seances.html.twig', ['seances' => $seances]);
+    }
+
+    #[Route('/etudiant/cours/{id}', name: 'etudiant_cours_detail')]
+    public function coursDetail($id, EntityManagerInterface $em): Response
+    {
+        $cours = $em->getRepository(\App\Entity\Cours::class)->find($id);
+        $user = $this->getUser();
+        
+        // Vérifier que l'étudiant suit la matière de ce cours
+        if (!$user->getMatieresSuivies()->contains($cours->getMatiere())) {
+            $this->addFlash('error', 'Vous ne suivez pas cette matière.');
+            return $this->redirectToRoute('etudiant_matieres');
+        }
+
+        $commentaires = $cours->getCommentaires();
+        return $this->render('etudiant/cours_detail.html.twig', [
+            'cours' => $cours,
+            'commentaires' => $commentaires
+        ]);
+    }
 }
 

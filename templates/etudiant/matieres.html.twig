@@ -7,15 +7,28 @@
 <div class="row">
     {% for matiere in matieres %}
     <div class="col-md-4 mb-3">
-        <div class="card">
+        <div class="card h-100">
             <div class="card-body">
                 <h5 class="card-title">{{ matiere.nom }}</h5>
-                <p class="card-text">{{ matiere.description|slice(0, 100) }}...</p>
-                <a href="#" class="btn btn-primary">Voir les cours</a>
+                <p class="card-text">{{ matiere.description|slice(0, 100) }}{% if matiere.description|length > 100 %}...{% endif %}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{{ path('etudiant_matiere_cours', {id: matiere.id}) }}" class="btn btn-primary">
+                    <i class="bi bi-book"></i> Voir les cours ({{ matiere.cours|length }})
+                </a>
             </div>
         </div>
     </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">Vous ne suivez aucune matière pour le moment.</div>
+    </div>
     {% endfor %}
+</div>
+<div class="mt-4">
+    <a href="{{ path('etudiant_seances') }}" class="btn btn-info">
+        <i class="bi bi-camera-video"></i> Voir toutes les séances en ligne
+    </a>
 </div>
 {% endblock %}
 

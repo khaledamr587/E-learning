@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Séances en ligne{% endblock %}
+
+{% block body %}
+<h1>Séances en ligne</h1>
+<div class="row">
+    {% for seance in seances %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-camera-video"></i> {{ seance.matiere.nom }}
+                </h5>
+                <p class="card-text">
+                    <strong>Date et heure :</strong> {{ seance.dateHeure|date('d/m/Y à H:i') }}<br>
+                    <strong>Durée :</strong> {{ seance.dureeMinutes }} minutes
+                </p>
+                {% if seance.dateHeure > date() %}
+                    <span class="badge bg-success">À venir</span>
+                {% else %}
+                    <span class="badge bg-secondary">Terminée</span>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{{ seance.lien }}" target="_blank" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-up-right"></i> Accéder à la séance
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">Aucune séance en ligne disponible.</div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="mt-3">
+    <a href="{{ path('etudiant_dashboard') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour au dashboard
+    </a>
+</div>
+{% endblock %}
+

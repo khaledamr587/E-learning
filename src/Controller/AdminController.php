@@ -25,6 +25,8 @@ class AdminController extends AbstractController
             'professeurs' => $em->getRepository(Utilisateur::class)->count(['role' => RoleUtilisateur::PROFESSEUR]),
             'matieres' => $em->getRepository(Matiere::class)->count([]),
             'formations' => $em->getRepository(FormationPublique::class)->count([]),
+            'cours' => $em->getRepository(\App\Entity\Cours::class)->count([]),
+            'inscriptions' => $em->getRepository(InscriptionFormation::class)->count(['statut' => 'en_attente']),
         ];
         return $this->render('admin/dashboard.html.twig', ['stats' => $stats]);
     }
